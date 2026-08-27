@@ -25,7 +25,7 @@ export function useCourses(keyword: string, page: number, size = 10) {
             message = err.response.data.message;
           } else if (!err.response) {
             // Khong nhan duoc response nao ca - Gateway hoaccourse-service dang tat
-            message = "Khong ket noi duoc toi he thong. Vui long thulai sau.";
+            message = "Khong ket noi duoc toi he thong. Vui long thu lai sau.";
           }
         }
         setErrorMessage(message);
