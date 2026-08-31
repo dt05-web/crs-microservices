@@ -1,3 +1,5 @@
+// purpose: bo sung prop onRegister (tuy chon) - trang Dang ky hocphan se dung prop nay,
+// cac trang khac (CoursesPage, AdminCoursesPage) khong truyen vaonen khong bi anh huong
 import type { Course } from "../types/course";
 import type { LoadState } from "../api/useCourses";
 interface CourseListProps {
@@ -7,6 +9,8 @@ interface CourseListProps {
   onRetry: () => void;
   onEdit?: (course: Course) => void;
   onDelete?: (course: Course) => void;
+  onRegister?: (course: Course) => void;
+  registeringId?: number | null; // id mon dang trong qua trinh goi API dang ky, de disable rieng nut do
 }
 export default function CourseList({
   courses,
@@ -15,6 +19,8 @@ export default function CourseList({
   onRetry,
   onEdit,
   onDelete,
+  onRegister,
+  registeringId,
 }: CourseListProps) {
   if (state === "loading") return <p>Dang tai danh sach mon hoc...</p>;
   if (state === "error") {
@@ -26,7 +32,8 @@ export default function CourseList({
     );
   }
   if (state === "empty") return <p>Khong tim thay mon hoc nao phu hop.</p>;
-  const showActions = !!onEdit || !!onDelete;
+
+  const showActions = !!onEdit || !!onDelete || !!onRegister;
   return (
     <table style={{ width: "100%", borderCollapse: "collapse" }}>
       <thead>
@@ -61,6 +68,20 @@ export default function CourseList({
                     }}
                   >
                     Xoa
+                  </button>
+                )}
+                {onRegister && (
+                  <button
+                    onClick={() => onRegister(course)}
+                    disabled={
+                      course.soChoConLai === 0 || registeringId === course.id
+                    }
+                  >
+                    {registeringId === course.id
+                      ? "Dang dang ky..."
+                      : course.soChoConLai === 0
+                        ? "Het cho"
+                        : "Dang ky"}
                   </button>
                 )}
               </td>
