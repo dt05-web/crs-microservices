@@ -10,6 +10,7 @@ import vn.edu.crs.registrationservice.repository.RegistrationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.NoSuchElementException;
 @Service
 @RequiredArgsConstructor
@@ -26,7 +27,7 @@ public class RegistrationService {
             throw new IllegalStateException("Sinh vien da dang ky mon hoc nay roi");
         }
 // Buoc 1: goi sang course-service de tru cho TRUOC.
-// Neu buoc nay nem exception, ham se dung lai ngay, KHONG luu
+// Neu buoc nay nem exception, ham se dung lai ngay, KHONG luuxa
         courseClient.reserveSeat(dto.getCourseId());
         // Buoc 2: chi luu Registration SAU KHI course-service xac nhan thanh cong.
         Registration registration = new Registration();
@@ -50,5 +51,10 @@ public class RegistrationService {
         courseClient.releaseSeat(registration.getCourseId());
         registration.setTrangThai(DA_HUY);
         registrationRepository.save(registration);
+    }
+
+    // Them phuong thuc moi trong class RegistrationService:
+    public List<Registration> getMyRegistrations(Long studentId) {
+        return registrationRepository.findByStudentId(studentId);
     }
 }

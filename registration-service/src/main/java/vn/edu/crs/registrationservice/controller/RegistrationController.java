@@ -1,7 +1,7 @@
 // path: registration-service/src/main/java/vn/edu/crs/registrationservice/controller/Registrati onController.java
 // purpose: controller cho dang ky/huy dang ky hoc phan
 
-        package vn.edu.crs.registrationservice.controller;
+package vn.edu.crs.registrationservice.controller;
 import vn.edu.crs.registrationservice.dto.RegistrationRequestDTO;
 import vn.edu.crs.registrationservice.entity.Registration;
 import vn.edu.crs.registrationservice.service.RegistrationService;
@@ -9,6 +9,10 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.Authentication;
+
+import java.util.List;
+
 @RestController
 @RequestMapping("/registrations")
 @RequiredArgsConstructor
@@ -19,6 +23,14 @@ public class RegistrationController {
     public Registration register(@Valid @RequestBody
                                  RegistrationRequestDTO dto) {
         return registrationService.register(dto);
+    }
+
+    // Them phuong thuc moi trong class RegistrationController:
+    @GetMapping("/my")
+    public List<Registration> getMyRegistrations(Authentication authentication) {
+
+        Long studentId = (Long) authentication.getCredentials();
+        return registrationService.getMyRegistrations(studentId);
     }
     @DeleteMapping("/{id}")
     public void cancel(@PathVariable Long id) {
