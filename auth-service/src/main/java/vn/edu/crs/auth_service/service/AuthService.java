@@ -1,7 +1,5 @@
 package vn.edu.crs.auth_service.service;
-
 // path: auth-service/src/main/java/vn/edu/crs/authservice/service/AuthService.java
-
 // purpose: logic xac thuc username/password va sinh JWT
 import vn.edu.crs.auth_service.dto.LoginRequestDTO;
 import vn.edu.crs.auth_service.dto.LoginResponseDTO;
@@ -25,9 +23,9 @@ public class AuthService {
         {
             throw new InvalidCredentialsException("Sai username hoac password");
         }
-        String token = jwtUtil.generateToken(user.getUsername(),
+        String token = jwtUtil.generateToken(user.getId(), user.getUsername(),
                 user.getRole());
-        return new LoginResponseDTO(token, user.getUsername(),
+        return new LoginResponseDTO(user.getId(), token, user.getUsername(),
                 user.getRole());
     }
 }
