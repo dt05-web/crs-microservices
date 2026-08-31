@@ -1,7 +1,7 @@
 // path: crs-frontend/src/types/course.ts
 // purpose: interface khop voi CourseDTO ben course-service (Buoi 2-3)
 export interface Course {
-  id?: number;
+  id: number;
   tenMonHoc: string;
   soTinChi: number;
   soChoToiDa: number;
