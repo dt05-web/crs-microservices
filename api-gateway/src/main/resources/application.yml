@@ -1,6 +1,3 @@
-# path: api-gateway/src/main/resources/application.yml
-# purpose: cau hinh cong va bang dinh tuyen cho api-gateway - diem vao duy nhat cua he thong
-
 spring:
   cloud:
     gateway:
@@ -49,14 +46,24 @@ spring:
               filters:
                 - RewritePath=/api/public/courses, /courses
 
-      globalcors:
-        cors-configurations:
-          '[/**]':
-            allowedOrigins: "http://localhost:5173"
-            allowedMethods: "*"
-            allowedHeaders: "*"
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowedOrigins:
+                  - http://localhost:5173
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - PATCH
+                  - OPTIONS
+                allowedHeaders:
+                  - "*"
+                allowCredentials: true
 
-jwt:
+jwt:git add .
   secret: CRS-Microservices-Secret-Key-Nam-3-Hoc-Ky-2026-Doi-Trong-Thuc-Te
 
 partner:
