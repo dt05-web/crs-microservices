@@ -4,12 +4,13 @@ spring:
       server:
         webflux:
           routes:
+
             - id: auth-service
               uri: http://localhost:8081
               predicates:
                 - Path=/api/auth/**
               filters:
-                - RewritePath=/api/auth/(?<segment>.*), /auth/${segment}
+                - RewritePath=/api/auth/(?<segment>.*), /auth/$\{segment}
 
             - id: course-service-list
               uri: http://localhost:8082
@@ -23,7 +24,7 @@ spring:
               predicates:
                 - Path=/api/courses/**
               filters:
-                - RewritePath=/api/courses/(?<segment>.*), /courses/${segment}
+                - RewritePath=/api/courses/(?<segment>.*), /courses/$\{segment}
 
             - id: registration-service-list
               uri: http://localhost:8083
@@ -37,7 +38,7 @@ spring:
               predicates:
                 - Path=/api/registrations/**
               filters:
-                - RewritePath=/api/registrations/(?<segment>.*), /registrations/${segment}
+                - RewritePath=/api/registrations/(?<segment>.*), /registrations/$\{segment}
 
             - id: course-service-partner
               uri: http://localhost:8082
@@ -46,6 +47,19 @@ spring:
               filters:
                 - RewritePath=/api/public/courses, /courses
 
+            - id: auth-service-api-keys-list
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/api-keys
+              filters:
+                - RewritePath=/api/api-keys, /api-keys
+
+            - id: auth-service-api-keys-detail
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/api-keys/**
+              filters:
+                - RewritePath=/api/api-keys/(?<segment>.*), /api-keys/$\{segment}
           globalcors:
             add-to-simple-url-handler-mapping: true
             cors-configurations:
@@ -63,7 +77,7 @@ spring:
                   - "*"
                 allowCredentials: true
 
-jwt:git add .
+jwt:
   secret: CRS-Microservices-Secret-Key-Nam-3-Hoc-Ky-2026-Doi-Trong-Thuc-Te
 
 partner:
